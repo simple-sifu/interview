@@ -16,37 +16,44 @@
 # that runs in O(log n) time?
 
 class Solution:
-    def findMin(self, nums: list[int]) -> int:
-        # default result to first item in array
+    def findTarget(self, nums: list[int], target: int) -> int:
         l, r = 0, len(nums) - 1
-        result = nums[0]
-        while l <= r:
-            # if subarray is sorted then just take 
-            # the min
-            if nums[l] < nums[r]:
-                result = min(result, nums[l])
-                break;
-
-            # binary search
+        while l<=r:
             midpoint = (l+r)//2
-            result = min(result, nums[midpoint])
-            print("midpoint =", midpoint, ", result =", result)
-            print("nums[midpoint] =", nums[midpoint], ", nums[l] =", nums[l])
+            print("loop: l=", l, ", midpoint =", midpoint , ", r=", r)
+            if target == nums[midpoint]:
+                return midpoint
+
+            # left side
             if nums[midpoint] >= nums[l]:
-                # search left
-                l = midpoint + 1
+                if target > nums[midpoint] or target < nums[l]:
+                    l = midpoint + 1
+                else:
+                    r = midpoint - 1
+
+            # right side
             else:
-                # search right
-                r = midpoint - 1
-        return result
-            
+                if target < nums[midpoint] or target > nums[r]:
+                    r = midpoint - 1
+                else:
+                    l = midpoint + 1
+        return -1
+                
+
 
 
 
 sol = Solution()
+nums = [4, 5, 6, 7, 0, 1, 2]
+target = 0
+print("sol.findMin(nums) =", sol.findTarget(nums, target))
+# output 4
+
+
 nums = [3,4,5,6,1,2]
-print("sol.findMin(nums) =", sol.findMin(nums))
-# output 1
+target = 1
+# print("sol.findMin(nums) =", sol.findMin(nums))
+# output 4
 
 
 nums = [4,5,0,1,2,3]
