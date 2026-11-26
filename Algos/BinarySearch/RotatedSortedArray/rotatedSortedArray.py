@@ -52,17 +52,17 @@ print("sol.findMin(nums) =", sol.findTarget(nums, target))
 
 nums = [3,4,5,6,1,2]
 target = 1
-# print("sol.findMin(nums) =", sol.findMin(nums))
+print("sol.findMin(nums) =", sol.findTarget(nums))
 # output 4
 
 
 nums = [4,5,0,1,2,3]
-# print("sol.findMin(nums) =", sol.findMin(nums))
+print("sol.findMin(nums) =", sol.findTarget(nums))
 # output 0
 
 
 nums = [4,5,6,7]
-# print("sol.findMin(nums) =", sol.findMin(nums))
+print("sol.findMin(nums) =", sol.findTarget(nums))
 # output 4
 
 
