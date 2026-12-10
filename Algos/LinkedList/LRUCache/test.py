@@ -13,68 +13,80 @@
 
 from platform import node
 
-
 class Node:
     def __init__(self, key=0, value=0):
+        # key
+        # value
+        # next
+        # prev
         self.key = key
         self.value = value
-        self.next = None
-        self.prev = None
-
+        self.next = self.prev = None
 
 class LRUCache:
 
     def __init__(self, capacity: int):
-       self.cap = capacity
-       self.cache = {} # map key to node
+        # cap
+        # cache
+        self.cap = capacity
+        self.cache = {}
 
-       self.left, self.right = Node(), Node()
-       self.left.next = self.right
-       self.right.prev = self.left
+        # left
+        # right
+        # connect both
+        self.left = self.right = Node() 
+        self.left.next = self.right
+        self.right.prev = self.left
 
     # remove node from linked list
-    def remove(self, node):
-        prev = node.prev
-        next = node.next
+    def remove(self, node) -> None:
+        # what is node prev, node next?
+        prev, next = node.prev, node.next
+        # take prev node and next node and connect
         prev.next = next
         next.prev = prev
 
     # insert Node into linked list
-    def insert(self, node):
-        prev = self.right.prev
-        next = self.right
-        prev.next = next.prev = node
+    def insert(self, node) -> None:
+        # connect with right prev, right
+        prev, next = self.right.prev, self.right
+        # connect with node
         node.prev = prev
         node.next = next
-
+        # connect prev node with node
+        prev.next = next.prev = node 
   
     def get(self, key: int) -> int:
-        # if it exists remove it
-        # insert into cache
-        # return value
+        # if key found
+        #     remove and insert from linked list
+        #     return value in cache
         if key in self.cache:
             self.remove(self.cache[key])
             self.insert(self.cache[key])
-            return self.cache[key].val
+            return self.cache[key].value 
         return -1
+            
 
     def put(self, key: int, value: int) -> None:
-        # if it exists then remove 
-        # add to cache and linked list
-        if self.cache.get(key):
+        # if key found
+        #   remove from linked list 
+        # add to cache
+        # insert to linked list
+        #
+        # if overcapacity
+        #     find LRU
+        #     remove LRU from cache
+        #     remove LRU from linked list
+        if key in self.cache:
             self.remove(self.cache[key])
         self.cache[key] = Node(key, value)
         self.insert(self.cache[key])
 
         if len(self.cache) > self.cap:
-            # find lru
-            # remove from linked list
-            # remove from cache
             lru = self.left.next
             self.remove(lru)
             del self.cache[lru.key]
-            
-
+        
 
 
 # Input:

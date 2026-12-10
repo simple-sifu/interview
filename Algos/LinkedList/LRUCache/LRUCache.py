@@ -13,50 +13,81 @@
 
 from platform import node
 
-
 class Node:
-    def __init__(self, key=0, val=0):
-        self.key, self.val = key, val
+    def __init__(self, key=0, value=0):
+        # key
+        # value
+        # prev
+        # next
+        self.key = key
+        self.value = value
         self.prev = self.next = None
+
 
 class LRUCache:
 
     def __init__(self, capacity: int):
         self.cap = capacity
-        self.cache = {} # map key to node
-        
-        # Left = LRU, Right = most recent
-        self.left, self.right = Node(), Node()
-        self.left.next, self.right.prev = self.right, self.left
+        self.cache = {}
 
-    # remove node from list
-    def remove(self, node):
-        prev, nxt = node.prev, node.next
-        prev.next, nxt.prev = nxt, prev
+        # left, right ptrs should be connected
+        self.left = Node()
+        self.right = Node()
+        self.left.next = self.right
+        self.right.prev = self.left
 
-    def insert(self, node):
-        prev, nxt = self.right.prev, self.right
-        prev.next = nxt.prev = node
-        node.next, node.prev = nxt, prev
 
+    # remove node from linked list
+    def remove(self, node) -> None:
+        # prev and next node
+        prev = node.prev
+        next = node.next
+        # prev node should connect to next
+        prev.next = next
+        # next node should connect to prev
+        next.prev = prev
+
+    # insert Node into linked list
+    def insert(self, node) -> None:
+        # get prev, next node from right
+        prev = self.right.prev
+        next = self.right
+        # node is linked to prev, next
+        node.prev = prev
+        node.next = next
+        # last node and right ptr are connected to node
+        next.prev = prev.next = node
+  
     def get(self, key: int) -> int:
+        # if key in cache
+        # remove from linked list
+        # insert into linked list
+        # return value from cache
         if key in self.cache:
             self.remove(self.cache[key])
             self.insert(self.cache[key])
             return self.cache[key].val
         return -1
+            
 
     def put(self, key: int, value: int) -> None:
+        # if found, remove node from linkedlist
         if key in self.cache:
             self.remove(self.cache[key])
+
+        # create node and add to cache
+        # insert into linked list
         self.cache[key] = Node(key, value)
         self.insert(self.cache[key])
-
+            
+        # if overcapacity
         if len(self.cache) > self.cap:
-            # remove from the list and delete the LRU from the hashmap
-            lru = self.left.next
-            self.remove(lru)
-            del self.cache[lru.key]
+             # get lru node
+             # remove lru node from linked list
+             # remove lru key from cache
+             lru = self.left.next
+             self.remove(lru)
+             del self.cache[lru.key]
 
 
 # Input:
